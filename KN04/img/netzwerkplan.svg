@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="680" viewBox="0 0 1100 680">
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#344767"/></marker></defs>
+  <rect width="1100" height="680" fill="#f7f9fc"/>
+  <g font-family="Arial, sans-serif" fill="#172b4d">
+    <text x="45" y="48" font-size="28" font-weight="bold">KN04 – Netzwerkplan Gruppe A</text>
+    <rect x="40" y="100" width="170" height="105" rx="14" fill="#e4ecfa" stroke="#526a91" stroke-width="2"/>
+    <text x="125" y="145" text-anchor="middle" font-size="21" font-weight="bold">Internet</text><text x="125" y="175" text-anchor="middle" font-size="16">Browser / SSH</text>
+    <rect x="270" y="85" width="790" height="550" rx="18" fill="#eef5ff" stroke="#46699d" stroke-width="2"/>
+    <text x="295" y="120" font-size="20" font-weight="bold">Standard-VPC: 172.31.0.0/16</text>
+    <rect x="300" y="150" width="730" height="450" rx="14" fill="#fff" stroke="#8da4c7" stroke-width="2"/>
+    <text x="325" y="182" font-size="18" font-weight="bold">Subnetz Gruppe A: 172.31.101.0/24</text>
+    <rect x="335" y="225" width="290" height="250" rx="12" fill="#e8f6ef" stroke="#348368" stroke-width="2"/>
+    <text x="355" y="255" font-size="19" font-weight="bold">SG-Web</text>
+    <text x="355" y="281" font-size="15">Eingang: TCP 22 und 80</text><text x="355" y="302" font-size="15">Quelle: 0.0.0.0/0</text>
+    <rect x="355" y="325" width="250" height="125" rx="10" fill="#fff" stroke="#348368"/>
+    <text x="375" y="352" font-size="18" font-weight="bold">Webserver (web)</text><text x="375" y="379" font-size="15">Privat: 172.31.101.10</text><text x="375" y="404" font-size="15">Öffentlich: Elastic IP</text><text x="375" y="428" font-size="15">Apache / HTTP 80</text>
+    <rect x="690" y="225" width="305" height="250" rx="12" fill="#fff4df" stroke="#a87822" stroke-width="2"/>
+    <text x="710" y="255" font-size="19" font-weight="bold">SG-Intern</text><text x="710" y="281" font-size="15">TCP 22: 0.0.0.0/0</text><text x="710" y="302" font-size="15">TCP 3306: nur SG-Web</text>
+    <rect x="710" y="325" width="265" height="125" rx="10" fill="#fff" stroke="#a87822"/>
+    <text x="730" y="352" font-size="18" font-weight="bold">Datenbankserver (intern)</text><text x="730" y="379" font-size="15">Privat: 172.31.101.20</text><text x="730" y="404" font-size="15">Öffentliche IP für SSH</text><text x="730" y="428" font-size="15">Datenbank folgt in KN06</text>
+    <path d="M210 145 H250 V355 H350" fill="none" stroke="#344767" stroke-width="3" marker-end="url(#arrow)"/><text x="50" y="235" font-size="15">HTTP 80 / SSH 22</text><text x="53" y="257" font-size="15">über Elastic IP</text>
+    <path d="M125 205 V535 H835 V455" fill="none" stroke="#344767" stroke-width="3" marker-end="url(#arrow)"/><text x="405" y="562" font-size="16">SSH 22 zur öffentlichen IP der internen Instanz</text>
+    <path d="M605 385 H705" fill="none" stroke="#344767" stroke-width="3" marker-end="url(#arrow)"/><text x="620" y="370" font-size="15">TCP 3306</text>
+  </g>
+</svg>
